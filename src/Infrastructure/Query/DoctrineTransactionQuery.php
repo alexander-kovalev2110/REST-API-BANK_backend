@@ -33,7 +33,7 @@ final readonly class DoctrineTransactionQuery implements TransactionQueryInterfa
                 new TransactionView(
                     $transaction->getId(),
                     $transaction->getAmount(),
-                    $transaction->getDate()->format('Y-m-d'),
+                    $transaction->getDate()->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\\TH:i:s.v\\Z'),
                     $transaction->getCustomer()->getId()
                 )
             ],

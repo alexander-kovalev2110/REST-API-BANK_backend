@@ -3,8 +3,9 @@
 namespace App\Infrastructure\Bus;
 
 use Symfony\Component\Messenger\Stamp\HandledStamp;
+use App\Application\Bus\QueryBusInterface;
 
-final readonly class QueryBus extends AbstractBus
+final readonly class QueryBus extends AbstractBus implements QueryBusInterface
 {
     public function ask(object $query): mixed
     {

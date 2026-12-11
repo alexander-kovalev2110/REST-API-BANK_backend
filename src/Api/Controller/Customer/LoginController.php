@@ -6,7 +6,7 @@ use App\Application\Customer\Command\LoginCustomerCommand;
 use App\Application\Customer\DTO\LoginRequest;
 use App\Application\Customer\DTO\AuthView;
 use App\Application\Customer\Service\TokenServiceInterface;
-use App\Infrastructure\Bus\CommandBus;
+use App\Application\Bus\CommandBusInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +18,7 @@ final class LoginController extends AbstractController
     #[Route('/customers/login', name: 'login_customer', methods: ['POST'])]
     public function __invoke(
         #[MapRequestPayload] LoginRequest $request,
-        CommandBus $commandBus,
+        CommandBusInterface $commandBus,
         TokenServiceInterface $tokenService
     ): JsonResponse {
         $customer = $commandBus->dispatch(

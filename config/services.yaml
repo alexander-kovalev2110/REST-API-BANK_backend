@@ -1,3 +1,6 @@
+parameters:
+    app.default_cors_origin: 'http://localhost:3000'
+
 services:
     _defaults:
         autowire: true
@@ -21,6 +24,12 @@ services:
 
     App\Domain\Transaction\TransactionRepositoryInterface:
         alias: App\Infrastructure\Repository\DoctrineTransactionRepository
+
+    App\Application\Bus\CommandBusInterface:
+        alias: App\Infrastructure\Bus\CommandBus
+
+    App\Application\Bus\QueryBusInterface:
+        alias: App\Infrastructure\Bus\QueryBus
 
     App\Application\Customer\Service\PasswordHasherInterface:
         alias: App\Infrastructure\Security\SymfonyPasswordHasher

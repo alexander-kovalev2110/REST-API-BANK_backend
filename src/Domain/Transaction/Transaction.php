@@ -14,8 +14,8 @@ class Transaction
     #[ORM\Column(type: 'integer')]
     private ?int $id = null;
 
-    #[ORM\Column(type: 'float')]
-    private ?float $amount = null;
+    #[ORM\Column(type: 'decimal', precision: 14, scale: 2)]
+    private ?string $amount = null;
 
     #[ORM\Column(type: 'datetime_immutable')]
     private ?\DateTimeImmutable $date = null;
@@ -29,14 +29,14 @@ class Transaction
         return $this->id;
     }
 
-    public function getAmount(): ?float
+    public function getAmount(): ?string
     {
         return $this->amount;
     }
 
-    public function setAmount(float $amount): self
+    public function setAmount(string|float $amount): self
     {
-        $this->amount = $amount;
+        $this->amount = number_format((float) $amount, 2, '.', '');
 
         return $this;
     }

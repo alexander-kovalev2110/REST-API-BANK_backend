@@ -4,7 +4,7 @@ namespace App\Api\Controller\Transaction;
 
 use App\Domain\Customer\Customer;
 use App\Application\Transaction\Query\GetTransactionQuery;
-use App\Infrastructure\Bus\QueryBus;
+use App\Application\Bus\QueryBusInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,7 +17,7 @@ final class GetTransactionController extends AbstractController
     public function __invoke(
         int $transactionId,
         #[CurrentUser] Customer $customer,
-        QueryBus $queryBus
+        QueryBusInterface $queryBus
     ): JsonResponse {
         $result = $queryBus->ask(
             new GetTransactionQuery($customer, $transactionId)

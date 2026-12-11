@@ -5,7 +5,7 @@ namespace App\Api\Controller\Transaction;
 use App\Domain\Customer\Customer;
 use App\Application\Transaction\Query\GetTransactionListQuery;
 use App\Application\Transaction\DTO\FilterTransactionRequest;
-use App\Infrastructure\Bus\QueryBus;
+use App\Application\Bus\QueryBusInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -16,9 +16,9 @@ final class GetTransactionListController extends AbstractController
 {
     #[Route('/transactions', methods: ['GET'])]
     public function __invoke(
-        #[MapQueryString] ?FilterTransactionRequest $dto = null,
         #[CurrentUser] Customer $customer,
-        QueryBus $queryBus
+        QueryBusInterface $queryBus,
+        #[MapQueryString] ?FilterTransactionRequest $dto = null
     ): JsonResponse {
         $dto = $dto ?? new FilterTransactionRequest(null, null, 1, 10);
         $query = new GetTransactionListQuery(

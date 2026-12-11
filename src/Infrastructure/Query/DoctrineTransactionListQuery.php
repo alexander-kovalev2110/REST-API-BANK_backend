@@ -49,7 +49,7 @@ final readonly class DoctrineTransactionListQuery implements TransactionListQuer
             return new TransactionView(
                 $t->getId(),
                 $t->getAmount(),
-                $t->getDate()->format('Y-m-d'),
+                $t->getDate()->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\\TH:i:s.v\\Z'),
                 $t->getCustomer()->getId()
             );
         }, $transactions);

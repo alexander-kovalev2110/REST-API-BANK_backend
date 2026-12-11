@@ -5,7 +5,7 @@ namespace App\Api\Controller\Transaction;
 use App\Domain\Customer\Customer;
 use App\Application\Transaction\Command\CreateTransactionCommand;
 use App\Application\Transaction\DTO\AmountTransactionRequest;
-use App\Infrastructure\Bus\CommandBus;
+use App\Application\Bus\CommandBusInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,7 +19,7 @@ final class CreateTransactionController extends AbstractController
     public function __invoke(
         #[MapRequestPayload] AmountTransactionRequest $request,
         #[CurrentUser] Customer $customer,
-        CommandBus $commandBus
+        CommandBusInterface $commandBus
     ): JsonResponse {
         $result = $commandBus->dispatch(
             new CreateTransactionCommand($customer, $request->amount)

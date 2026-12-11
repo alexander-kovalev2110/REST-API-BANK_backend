@@ -34,7 +34,7 @@ final class UpdateTransactionHandler
                 new TransactionView(
                     $transaction->getId(),
                     $transaction->getAmount(),
-                    $transaction->getDate()->format(\DateTimeInterface::ATOM),
+                    $transaction->getDate()->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\\TH:i:s.v\\Z'),
                     $transaction->getCustomer()->getId()
                 )
             ],

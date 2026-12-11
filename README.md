@@ -190,3 +190,11 @@ Backend is responsible for:
 *   Validating all input parameter structures.
 *   Providing clean port-adapter boundaries for ease of testing.
 *   Returning structured contracts (View DTOs) instead of raw entities.
+
+## Configuration and data compatibility
+
+Copy .env.example to .env and provide unique application, database, and JWT key values. Set CORS_ALLOWED_ORIGINS to the single frontend origin for the environment. Keep JWT private keys and passphrases out of source control.
+
+This repository is the single owner of the schema migration history shared by the PHP, Go, and NestJS backends. Transaction amounts are stored as DECIMAL(14, 2). Apply Doctrine migrations once to the shared database before deploying any backend (php bin/console doctrine:migrations:migrate); do not run separate schema migrations from Go or Prisma. Existing amounts are rounded to two fractional digits by MySQL during the schema change. The API accepts positive amounts with at most two decimal places, up to 999999999999.99, and returns dates as UTC ISO-8601 timestamps.
+
+Registration requires 12–72 characters and is capped at 72 UTF-8 bytes for bcrypt-compatible password handling. Login failures use the same invalid-credentials response for unknown users and wrong passwords.

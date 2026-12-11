@@ -4,7 +4,6 @@ namespace App\Application\Customer\Command;
 
 use App\Domain\Customer\Customer;
 use App\Domain\Customer\CustomerRepositoryInterface;
-use App\Domain\Customer\Exception\CustomerNotFoundException;
 use App\Domain\Customer\Exception\InvalidCredentialsException;
 use App\Application\Customer\Service\PasswordHasherInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -22,7 +21,7 @@ final class LoginCustomerHandler
         $customer = $this->customerRepo->findByName($command->name);
 
         if (!$customer) {
-            throw new CustomerNotFoundException();
+            throw new InvalidCredentialsException();
         }
 
         if (!$this->passwordHasher->isValid($customer, $command->password)) {

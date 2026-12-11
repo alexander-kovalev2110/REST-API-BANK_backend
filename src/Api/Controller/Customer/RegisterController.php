@@ -6,7 +6,7 @@ use App\Application\Customer\Command\RegisterCustomerCommand;
 use App\Application\Customer\DTO\RegisterRequest;
 use App\Application\Customer\DTO\AuthView;
 use App\Application\Customer\Service\TokenServiceInterface;
-use App\Infrastructure\Bus\CommandBus;
+use App\Application\Bus\CommandBusInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +18,7 @@ final class RegisterController extends AbstractController
     #[Route('/customers/register', name: 'create_customer', methods: ['POST'])]
     public function __invoke(
         #[MapRequestPayload] RegisterRequest $request,
-        CommandBus $commandBus,
+        CommandBusInterface $commandBus,
         TokenServiceInterface $tokenService
     ): JsonResponse {
         $customer = $commandBus->dispatch(

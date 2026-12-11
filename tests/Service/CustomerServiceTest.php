@@ -5,7 +5,6 @@ namespace App\Tests\Service;
 use App\Domain\Customer\Customer;
 use App\Domain\Customer\CustomerRepositoryInterface;
 use App\Domain\Customer\Exception\CustomerAlreadyExistsException;
-use App\Domain\Customer\Exception\CustomerNotFoundException;
 use App\Domain\Customer\Exception\InvalidCredentialsException;
 use App\Application\Customer\Service\PasswordHasherInterface;
 use App\Application\Customer\Command\RegisterCustomerCommand;
@@ -105,7 +104,7 @@ class CustomerServiceTest extends TestCase
             ->with('non_existent')
             ->willReturn(null);
 
-        $this->expectException(CustomerNotFoundException::class);
+        $this->expectException(InvalidCredentialsException::class);
 
         ($this->loginHandler)($command);
     }
